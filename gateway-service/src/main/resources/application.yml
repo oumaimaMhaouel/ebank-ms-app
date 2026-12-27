@@ -1,0 +1,27 @@
+
+server:
+  port: 8060
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    config:
+      enabled: false
+
+    discovery:
+      enabled: true
+
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: BankAccountService
+              uri: lb://EBANK-SERVICE
+                - Path=/bankAccounts,/bankAccounts/**
+
+            - id: customerService
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/customers,/customers/**
