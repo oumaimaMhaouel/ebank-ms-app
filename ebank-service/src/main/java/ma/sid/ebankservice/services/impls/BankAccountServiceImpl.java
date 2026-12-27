@@ -4,7 +4,9 @@ import lombok.AllArgsConstructor;
 import ma.sid.ebankservice.dtos.BankAccountRequestDTO;
 import ma.sid.ebankservice.dtos.BankAccountResponseDTO;
 import ma.sid.ebankservice.entities.BankAccount;
+import ma.sid.ebankservice.feign.CustomerRestClient;
 import ma.sid.ebankservice.mappers.AccountMapper;
+import ma.sid.ebankservice.model.Customer;
 import ma.sid.ebankservice.repositories.BankAccountRepository;
 import ma.sid.ebankservice.services.BankAccountService;
 import org.springframework.stereotype.Service;
@@ -18,11 +20,19 @@ public class BankAccountServiceImpl implements BankAccountService {
 
     private final BankAccountRepository bankAccountRepository;
     private final AccountMapper accountMapper;
+    private final CustomerRestClient customerRestClient;
 
     @Override
     public BankAccount addAccount(BankAccount bankAccount) {
-        BankAccount savedBankAccount = bankAccountRepository.save(bankAccount);
-        return savedBankAccount;
+        try {
+            Customer customer= customerRestClient.getCustomerById(bankAccount.getCustomerId());
+            bankAccount.setCustomer(customer);
+            return bankAccountRepository.save(bankAccount);
+
+        }catch (Exception e){
+            throw new RuntimeException("Customer not found");
+        }
+
     }
 
     @Override
@@ -36,6 +46,7 @@ public class BankAccountServiceImpl implements BankAccountService {
     public BankAccountResponseDTO getAccountById(String id) {
         BankAccount bankAccount = bankAccountRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(String.format("BankAccount %s not found", id)));
+        bankAccount.setCustomer(customerRestClient.getCustomerById(bankAccount.getCustomerId()));
         return accountMapper.fromBankAccount(bankAccount);
     }
 
