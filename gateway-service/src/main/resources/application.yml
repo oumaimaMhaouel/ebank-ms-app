@@ -19,6 +19,7 @@ spring:
           routes:
             - id: BankAccountService
               uri: lb://EBANK-SERVICE
+              predicates:
                 - Path=/bankAccounts,/bankAccounts/**
 
             - id: customerService
