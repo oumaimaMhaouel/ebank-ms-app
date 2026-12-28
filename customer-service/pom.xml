@@ -29,6 +29,8 @@
     <properties>
         <java.version>25</java.version>
         <spring-cloud.version>2026.0.1</spring-cloud.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-doc.version>3.2.1</spring-doc.version>
     </properties>
     <dependencies>
         <dependency>
@@ -83,13 +85,19 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>3.2.1</version>
+            <version>${spring-doc.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+            <version>${spring-ai.version}</version>
+        </dependency>
+
     </dependencies>
     <dependencyManagement>
         <dependencies>
