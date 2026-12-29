@@ -26,3 +26,8 @@ spring:
               uri: lb://CUSTOMER-SERVICE
               predicates:
                 - Path=/customers,/customers/**
+
+            - id: ebankBoot
+              uri: lb://EBANK-BOOT
+              predicates:
+                - Path=/chat,/chat/**
