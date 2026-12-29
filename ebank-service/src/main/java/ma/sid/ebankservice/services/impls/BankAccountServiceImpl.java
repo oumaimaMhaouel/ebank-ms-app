@@ -9,6 +9,8 @@ import ma.sid.ebankservice.mappers.AccountMapper;
 import ma.sid.ebankservice.model.Customer;
 import ma.sid.ebankservice.repositories.BankAccountRepository;
 import ma.sid.ebankservice.services.BankAccountService;
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,11 +24,13 @@ public class BankAccountServiceImpl implements BankAccountService {
     private final AccountMapper accountMapper;
     private final CustomerRestClient customerRestClient;
 
+    @McpTool(description = "Add a new bank account")
     @Override
-    public BankAccount addAccount(BankAccount bankAccount) {
+    public BankAccount addAccount(@McpToolParam(description = "bank account to save (balance,currency,type,customerId)") BankAccount bankAccount) {
         try {
             Customer customer= customerRestClient.getCustomerById(bankAccount.getCustomerId());
             bankAccount.setCustomer(customer);
+            bankAccount.setCreatedAt(new java.util.Date());
             return bankAccountRepository.save(bankAccount);
 
         }catch (Exception e){
@@ -34,7 +38,7 @@ public class BankAccountServiceImpl implements BankAccountService {
         }
 
     }
-
+    @McpTool(description = "Get all bank accounts")
     @Override
     public List<BankAccountResponseDTO> getAllAccounts() {
         return bankAccountRepository.findAll().stream()
@@ -42,8 +46,9 @@ public class BankAccountServiceImpl implements BankAccountService {
                 .collect(Collectors.toList());
     }
 
+    @McpTool(description = "Get bank account by id")
     @Override
-    public BankAccountResponseDTO getAccountById(String id) {
+    public BankAccountResponseDTO getAccountById(@McpToolParam(description = "bank account id") String id) {
         BankAccount bankAccount = bankAccountRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(String.format("BankAccount %s not found", id)));
         bankAccount.setCustomer(customerRestClient.getCustomerById(bankAccount.getCustomerId()));

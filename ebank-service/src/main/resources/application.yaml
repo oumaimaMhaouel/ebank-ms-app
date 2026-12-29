@@ -21,3 +21,10 @@ spring:
       enabled: false
     discovery:
       enabled: true
+
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: ebank-service
+        protocol: STREAMABLE
