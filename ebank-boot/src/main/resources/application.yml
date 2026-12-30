@@ -1,0 +1,43 @@
+server:
+  port: 8058
+spring:
+  application:
+    name: ebank-boot
+  datasource:
+      url: jdbc:h2:mem:chat-db
+      username: root
+      password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  ai:
+    openai:
+      api-key: xxxxx
+      chat:
+        model: gpt-4o
+    mcp:
+      client:
+        type: SYNC
+        request-timeout: 30s
+        streamable-http:
+          connections:
+            customers:
+              url: http://localhost:8056
+            ebank:
+              url: http://localhost:8057
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: true
+discord:
+  token: xxxxx
+telegram:
+  token: xxxx
+
+
+eureka:
+  client:
+    jersey:
+      enabled: false
