@@ -1,4 +1,3 @@
-
 server:
   port: 8060
 
@@ -12,22 +11,33 @@ spring:
 
     discovery:
       enabled: true
-
     gateway:
       server:
         webflux:
-          routes:
-            - id: BankAccountService
-              uri: lb://EBANK-SERVICE
-              predicates:
-                - Path=/bankAccounts,/bankAccounts/**
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:4200"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                allowCredentials: true
 
-            - id: customerService
-              uri: lb://CUSTOMER-SERVICE
-              predicates:
-                - Path=/customers,/customers/**
-
-            - id: ebankBoot
-              uri: lb://EBANK-BOOT
-              predicates:
-                - Path=/chat,/chat/**
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: BankAccountService
+#              uri: lb://EBANK-SERVICE
+#              predicates:
+#                - Path=/bankAccounts,/bankAccounts/**
+#
+#            - id: customerService
+#              uri: lb://CUSTOMER-SERVICE
+#              predicates:
+#                - Path=/customers,/customers/**
+#
+#            - id: ebankBoot
+#              uri: lb://EBANK-BOOT
+#              predicates:
+#                - Path=/chat,/chat/**
