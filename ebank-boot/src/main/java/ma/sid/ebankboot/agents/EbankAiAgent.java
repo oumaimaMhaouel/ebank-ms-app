@@ -9,6 +9,7 @@ import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 import java.util.UUID;
 
@@ -48,6 +49,21 @@ public class EbankAiAgent {
                         finalSessionId
                 ))
                 .call()
+                .content();
+    }
+
+    public Flux<String> chatStream(Prompt prompt,String sessionId){
+        if (sessionId == null || sessionId.isBlank()) {
+            sessionId = UUID.randomUUID().toString();
+        }
+
+        String finalSessionId = sessionId;
+        return chatClient.prompt(prompt)
+                .advisors(a -> a.param(
+                        SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY,
+                        finalSessionId
+                ))
+                .stream()
                 .content();
     }
 }
