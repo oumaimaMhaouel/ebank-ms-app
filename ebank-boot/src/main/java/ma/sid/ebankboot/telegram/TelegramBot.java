@@ -2,10 +2,11 @@ package ma.sid.ebankboot.telegram;
 
 import jakarta.annotation.PostConstruct;
 import ma.sid.ebankboot.agents.EbankAiAgent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.content.Media;
-import org.springframework.ai.mcp.McpToolUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Component;
@@ -29,6 +30,8 @@ import java.util.List;
 @Component
 public class TelegramBot  extends org.telegram.telegrambots.bots.TelegramLongPollingBot{
 
+    private static final Logger log = LoggerFactory.getLogger(TelegramBot.class);
+
     @Value("${telegram.token}")
     private String telegramBotToken;
 
@@ -45,7 +48,7 @@ public class TelegramBot  extends org.telegram.telegrambots.bots.TelegramLongPol
             telegramBotsApi.registerBot(this);
 
         } catch (TelegramApiException exception) {
-            exception.printStackTrace();
+            log.error("Telegram bot registration failed", exception);
         }
 
 

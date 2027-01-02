@@ -14,11 +14,6 @@ public class DiscordBoot {
         this.ebankAiAgent = ebankAiAgent;
     }
 
-    public void onMessage(String answer, String sessionId) {
-        ebankAiAgent.chat( new Prompt(answer), sessionId);
-    }
-
-
     @DiscordMapping
     public void perform(MessageReceivedEvent event,String sessionId) {
         if (event.getAuthor().isBot()) return;
