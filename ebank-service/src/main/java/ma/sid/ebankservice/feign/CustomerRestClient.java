@@ -1,7 +1,6 @@
 package ma.sid.ebankservice.feign;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
-import lombok.Builder;
 import ma.sid.ebankservice.model.Customer;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;

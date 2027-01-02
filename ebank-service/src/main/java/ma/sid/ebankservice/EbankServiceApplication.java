@@ -1,5 +1,6 @@
 package ma.sid.ebankservice;
 
+import lombok.extern.slf4j.Slf4j;
 import ma.sid.ebankservice.entities.BankAccount;
 import ma.sid.ebankservice.enums.AccountType;
 import ma.sid.ebankservice.services.BankAccountService;
@@ -12,6 +13,7 @@ import org.springframework.context.annotation.Bean;
 
 import java.util.Date;
 
+@Slf4j
 @SpringBootApplication
 @EnableDiscoveryClient
 @EnableFeignClients
@@ -35,7 +37,7 @@ public class EbankServiceApplication {
                             .customerId(i)
                             .build();
                     bankAccountService.addAccount(bankAccount);
-                    System.out.println("BankAccount created with id: " + bankAccount.getId());
+                    log.info("BankAccount created with id: " + bankAccount.getId());
                 }
             }
         };

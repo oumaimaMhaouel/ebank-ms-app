@@ -30,7 +30,7 @@
         <java.version>25</java.version>
         <spring-cloud.version>2026.0.1</spring-cloud.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
-        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
     </properties>
     <dependencies>
         <dependency>
