@@ -11,6 +11,15 @@
     <groupId>ma.sid</groupId>
     <artifactId>ebank-ms-app</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>registry-service</module>
+        <module>config-service</module>
+        <module>customer-service</module>
+        <module>ebank-service</module>
+        <module>ebank-boot</module>
+        <module>gateway-service</module>
+    </modules>
     <name>ebank-ms-app</name>
     <description>ebank-ms-app</description>
     <url/>
